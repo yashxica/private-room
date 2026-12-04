@@ -29,7 +29,9 @@ button{
     border:none;
     border-radius:8px;
     background:#7C5CFF;
-    color:white;
+    color:#ffffff;
+    font-size:18px;
+    font-weight:bold;
     cursor:pointer;
 }
 #messages{
