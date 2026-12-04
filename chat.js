@@ -1,19 +1,20 @@
-function sendMessage(){
+function sendMessage() {
 
-let text =
-document.getElementById("messageInput").value;
+    let text =
+    document.getElementById("messageInput").value;
 
-let message =
-document.createElement("p");
+    if(text === "") return;
 
-message.innerText = text;
+    let message =
+    document.createElement("p");
 
-document
-.getElementById("messages")
-.appendChild(message);
+    message.innerText = text;
 
-document
-.getElementById("messageInput")
-.value = "";
+    document
+    .getElementById("messages")
+    .appendChild(message);
 
+    document
+    .getElementById("messageInput")
+    .value = "";
 }
