@@ -27,3 +27,12 @@ message.innerHTML =
     .getElementById("messageInput")
     .value = "";
 }
+document
+.getElementById("messageInput")
+.addEventListener("keypress", function(event){
+
+if(event.key === "Enter"){
+    sendMessage();
+}
+
+});
