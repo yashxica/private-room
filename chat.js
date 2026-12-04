@@ -17,7 +17,7 @@ function sendMessage() {
     document.createElement("p");
     
 message.innerHTML =
-"<b>" + username + "</b><br>" + text;
+ username + ":" + text;
     
     document
     .getElementById("messages")
