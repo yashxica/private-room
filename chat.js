@@ -29,10 +29,11 @@ message.innerHTML =
 }
 document
 .getElementById("messageInput")
-.addEventListener("keypress", function(event){
+.addEventListener("keydown", function(event){
 
-if(event.key === "Enter"){
-    sendMessage();
-}
+    if(event.key === "Enter"){
+        event.preventDefault();
+        sendMessage();
+    }
 
 });
