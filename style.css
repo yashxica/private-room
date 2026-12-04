@@ -32,3 +32,15 @@ button{
     color:white;
     cursor:pointer;
 }
+#messages{
+    min-height:200px;
+    margin-bottom:15px;
+}
+
+#messages p{
+    background:#222;
+    padding:10px;
+    border-radius:10px;
+    margin:8px 0;
+    text-align:left;
+}
