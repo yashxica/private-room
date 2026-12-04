@@ -4,10 +4,14 @@ let code =
 document.getElementById("code").value;
 
 if(code === "BUTTERFLY719"){
-    alert("Access Granted");
+
+window.location.href = "chat.html";
+
 }
 else{
-    alert("Wrong Invite Code");
+
+alert("Wrong Invite Code");
+
 }
 
 }
