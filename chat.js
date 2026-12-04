@@ -1,4 +1,4 @@
-alert(localStorage.getItem("username"));
+
 let username =
 localStorage.getItem("username");
 
@@ -15,9 +15,10 @@ function sendMessage() {
 
     let message =
     document.createElement("p");
-
-    message.innerText = text;
-
+    
+message.innerHTML =
+"<b>" + username + "</b><br>" + text;
+    
     document
     .getElementById("messages")
     .appendChild(message);
