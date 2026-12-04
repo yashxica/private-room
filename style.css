@@ -47,3 +47,13 @@ button{
     max-width:70%;
     text-align:left;
 }
+#messages p{
+    background:#7C5CFF;
+    color:white;
+    padding:12px;
+    border-radius:15px;
+    margin:10px 0;
+    max-width:70%;
+    margin-left:auto;
+    text-align:left;
+}
