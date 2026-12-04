@@ -1,3 +1,4 @@
+alert(localStorage.getItem("username"));
 let username =
 localStorage.getItem("username");
 
