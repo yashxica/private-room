@@ -10,7 +10,7 @@ onSnapshot
 from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  aapiKey: "AIzaSyCcj0LFTRZZBWKqLZLRh20EIK_tDA98eGU",
   authDomain: "divy23.firebaseapp.com",
   projectId: "divy23",
   storageBucket: "divy23.firebasestorage.app",
