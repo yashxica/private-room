@@ -61,8 +61,7 @@ onSnapshot(
 
       const data = doc.data();
 
-      let message =
-      document.createElement("p");
+      let message = document.createElement("p");
       if(data.username === username){
     message.classList.add("mine");
 }
