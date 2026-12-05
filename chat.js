@@ -2,10 +2,10 @@ import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 
 import {
-getFirestore,
-collection,
-addDoc,
-onSnapshot
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot
 } from
 "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
@@ -26,76 +26,74 @@ let username = localStorage.getItem("username");
 document.getElementById("welcome").textContent =
 "Welcome, " + username + " 💜";
 
-window.sendMessage = async function () {
+async function sendMessage() {
 
-let text =
-document.getElementById("messageInput").value;
+  let text =
+  document.getElementById("messageInput").value;
 
-if(text === "") return;
+  if(text === "") return;
 
-await addDoc(
-collection(db,"messages"),
-{
-username: username,
-text: text,
-timestamp: Date.now()
+  await addDoc(
+    collection(db, "messages"),
+    {
+      username: username,
+      text: text,
+      timestamp: Date.now()
+    }
+  );
+
+  document.getElementById("messageInput").value = "";
+
 }
-);
 
-document.getElementById("messageInput").value = "";
-
-};
+window.sendMessage = sendMessage;
 
 onSnapshot(
-collection(db,"messages"),
-(snapshot)=>{
+  collection(db, "messages"),
+  (snapshot) => {
 
-const messages =
-document.getElementById("messages");
+    const messages =
+    document.getElementById("messages");
 
-messages.innerHTML = "";
+    messages.innerHTML = "";
 
-snapshot.forEach((doc)=>{
+    snapshot.forEach((doc) => {
 
-const data = doc.data();
+      const data = doc.data();
 
-let message =
-document.createElement("p");
+      let message =
+      document.createElement("p");
 
-let time = "";
+      let time = "";
 
-if(data.timestamp){
-time = new Date(data.timestamp)
-.toLocaleTimeString([], {
-hour: '2-digit',
-minute: '2-digit'
-});
-}
+      if(data.timestamp){
+        time =
+        new Date(data.timestamp)
+        .toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
 
-message.innerHTML =
-"<b>" + data.username + "</b><br>" +
-data.text;
+      message.innerHTML =
+      "<b>" + data.username + "</b><br>" +
+      data.text +
+      "<br><small>" + time + "</small>";
 
-if(time !== ""){
-message.innerHTML +=
-"<br><small>" +
-time +
-"</small>";
-}
+      messages.appendChild(message);
 
-messages.appendChild(message);
+    });
 
-});
-
-});
+  }
+);
 
 document
 .getElementById("messageInput")
 .addEventListener("keydown", function(event){
 
-if(event.key === "Enter"){
-sendMessage();
-}
+  if(event.key === "Enter"){
+    sendMessage();
+  }
 
 });
 
@@ -103,6 +101,6 @@ document
 .getElementById("sendBtn")
 .addEventListener("click", function(){
 
-sendMessage();
+  sendMessage();
 
 });
