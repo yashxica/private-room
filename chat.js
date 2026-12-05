@@ -1,39 +1,86 @@
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "divy23.firebaseapp.com",
+  projectId: "divy23",
+  storageBucket: "divy23.firebasestorage.app",
+  messagingSenderId: "570549344584",
+  appId: "1:570549344584:web:0defd6f3c405d8f28ffb7d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
 let username =
 localStorage.getItem("username");
 
 document.getElementById("welcome")
-.innerText =
+.textContent =
 "Welcome, " + username + " 💜";
 
-function sendMessage() {
+window.sendMessage = async function(){
 
-    let text =
-    document.getElementById("messageInput").value;
+let text =
+document.getElementById("messageInput").value;
 
-    if(text === "") return;
+if(text === "") return;
 
-    let message =
-    document.createElement("p");
-    
-message.innerHTML =
- username + " : " + text;
-    
-    document
-    .getElementById("messages")
-    .appendChild(message);
-
-    document
-    .getElementById("messageInput")
-    .value = "";
+await addDoc(
+collection(db,"messages"),
+{
+username: username,
+text: text
 }
+);
+
+document.getElementById("messageInput").value = "";
+
+}
+
+onSnapshot(
+collection(db,"messages"),
+(snapshot)=>{
+
+const messages =
+document.getElementById("messages");
+
+messages.innerHTML = "";
+
+snapshot.forEach((doc)=>{
+
+const data = doc.data();
+
+let message =
+document.createElement("p");
+
+message.innerHTML =
+"<b>" + data.username +
+"</b><br>" +
+data.text;
+
+messages.appendChild(message);
+
+});
+
+});
+
 document
 .getElementById("messageInput")
-.addEventListener("keydown", function(event){
+.addEventListener("keydown",
+function(event){
 
-    if(event.key === "Enter"){
-        event.preventDefault();
-        sendMessage();
-    }
+if(event.key === "Enter"){
+sendMessage();
+}
 
 });
