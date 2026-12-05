@@ -37,6 +37,8 @@ button{
 #messages{
     min-height:200px;
     margin-bottom:15px;
+    display:flex;
+    flex-direction:column;
 }
 
 #messages p{
@@ -54,6 +56,7 @@ button{
     color:white;
     margin-left:auto;
     margin-right:0;
+    display:block;
 }
 
 .other{
@@ -61,4 +64,5 @@ button{
     color:white;
     margin-left:0;
     margin-right:auto;
+    display:block;
 }
