@@ -50,3 +50,16 @@ button{
     margin-left:auto;
     text-align:left;
 }
+.mine{
+    background:#7C5CFF !important;
+    color:white;
+    margin-left:auto;
+    margin-right:0;
+}
+
+.other{
+    background:#2a2a2a !important;
+    color:white;
+    margin-left:0;
+    margin-right:auto;
+}
