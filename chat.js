@@ -29,6 +29,7 @@ document.getElementById("welcome")
 "Welcome, " + username + " 💜";
 
 window.sendMessage = async function(){
+  alert("send clicked")
 
 let text =
 document.getElementById("messageInput").value;
