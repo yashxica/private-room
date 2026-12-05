@@ -63,6 +63,12 @@ onSnapshot(
 
       let message =
       document.createElement("p");
+      if(data.username === username){
+    message.classList.add("mine");
+}
+else{
+    message.classList.add("other");
+}
 
       let time = "";
 
