@@ -62,7 +62,10 @@ onSnapshot(
       const data = doc.data();
 
       let message = document.createElement("p");
-      if(data.username === username){
+      if(
+data.username.trim().toLowerCase() ===
+username.trim().toLowerCase()
+){
     message.classList.add("mine");
 }
 else{
