@@ -86,14 +86,7 @@ if(time !== ""){
     "<br><small>" + time + "</small>";
 }
 
-messages.appendChild(message);
-    "<br><small>" +
-    new Date(data.timestamp)
-    .toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit'
-    }) +
-    "</small>";
+  
 }
 
 messages.appendChild(message);
