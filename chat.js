@@ -96,11 +96,12 @@ document
   }
 
 });
-
 document
 .getElementById("sendBtn")
 .addEventListener("click", function(){
 
-  sendMessage();
+alert("BUTTON WORKING");
+
+sendMessage();
 
 });
