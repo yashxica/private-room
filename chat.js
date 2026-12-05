@@ -26,6 +26,9 @@ let username = localStorage.getItem("username");
 document.getElementById("welcome").textContent =
 "Welcome, " + username + " 💜";
 
+document.getElementById("roomName").textContent =
+"💜 Yashi & Divy 💜";
+
 async function sendMessage() {
 
   let text =
