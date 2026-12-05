@@ -64,10 +64,14 @@ const data = doc.data();
 let message =
 document.createElement("p");
 
-message.innerHTML =
+  message.innerHTML =
 "<b>" + data.username +
 "</b><br>" +
-data.text;
+data.text +
+"<br><small>" +
+new Date(data.timestamp).toLocaleTimeString()
++
+"</small>";
 
 messages.appendChild(message);
 
