@@ -89,6 +89,8 @@ else{
       "<br><small>" + time + "</small>";
 
       messages.appendChild(message);
+      
+      messages.scrollTop = messages.scrollHeight;
 
     });
 
