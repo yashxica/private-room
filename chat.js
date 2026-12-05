@@ -62,36 +62,28 @@ snapshot.forEach((doc)=>{
 
 const data = doc.data();
 
-let message =
-document.createElement("p");
+let message = document.createElement("p");
 
 let time = "";
 
-if(data.timestamp){
-
+if (data.timestamp) {
     time = new Date(data.timestamp)
     .toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit'
     });
-
 }
 
 message.innerHTML =
 "<b>" + data.username + "</b><br>" +
 data.text;
 
-if(time !== ""){
+if (time !== "") {
     message.innerHTML +=
     "<br><small>" + time + "</small>";
 }
 
-  
-}
-
 messages.appendChild(message);
-
-});
 
 });
 
