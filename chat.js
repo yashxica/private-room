@@ -63,22 +63,37 @@ const data = doc.data();
 
 let message =
 document.createElement("p");
-  
-  let time = "";
+
+let time = "";
 
 if(data.timestamp){
-  
+
     time = new Date(data.timestamp)
     .toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit'
     });
+
 }
 
 message.innerHTML =
 "<b>" + data.username + "</b><br>" +
-data.text +
-"<br><small>" + time + "</small>";
+data.text;
+
+if(time !== ""){
+    message.innerHTML +=
+    "<br><small>" + time + "</small>";
+}
+
+messages.appendChild(message);
+    "<br><small>" +
+    new Date(data.timestamp)
+    .toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+    }) +
+    "</small>";
+}
 
 messages.appendChild(message);
 
