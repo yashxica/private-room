@@ -112,3 +112,8 @@ sendMessage();
 }
 
 });
+document
+.getElementById("sendBtn")
+.addEventListener("click", function() {
+    sendMessage();
+});
