@@ -61,9 +61,13 @@ snapshot.forEach((doc)=>{
 
 const data = doc.data();
 
-let time = "";
+let message =
+document.createElement("p");
+  
+  let time = "";
 
 if(data.timestamp){
+  
     time = new Date(data.timestamp)
     .toLocaleTimeString([], {
         hour: '2-digit',
