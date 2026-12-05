@@ -100,8 +100,6 @@ document
 .getElementById("sendBtn")
 .addEventListener("click", function(){
 
-alert("BUTTON WORKING");
-
 sendMessage();
 
 });
