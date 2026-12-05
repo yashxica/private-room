@@ -87,7 +87,7 @@ else{
       }
 
       message.innerHTML =
-      "<b>" + data.username + "</b><br>" +
+      "<b>" + data.username + "</b>:-<br>" +
       data.text +
       "<br><small>" + time + "</small>";
 
