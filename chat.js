@@ -6,11 +6,11 @@ getFirestore,
 collection,
 addDoc,
 onSnapshot
-}
-from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  aapiKey: "AIzaSyCcj0LFTRZZBWKqLZLRh20EIK_tDA98eGU",
+  apiKey: "AIzaSyCcj0LFTRZZBWKqLZLRh20EIK_tDA98eGU",
   authDomain: "divy23.firebaseapp.com",
   projectId: "divy23",
   storageBucket: "divy23.firebasestorage.app",
@@ -21,15 +21,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-let username =
-localStorage.getItem("username");
+let username = localStorage.getItem("username");
 
-document.getElementById("welcome")
-.textContent =
+document.getElementById("welcome").textContent =
 "Welcome, " + username + " 💜";
 
-window.sendMessage = async function(){
-  alert("send clicked")
+window.sendMessage = async function () {
 
 let text =
 document.getElementById("messageInput").value;
@@ -47,7 +44,7 @@ timestamp: Date.now()
 
 document.getElementById("messageInput").value = "";
 
-}
+};
 
 onSnapshot(
 collection(db,"messages"),
@@ -62,43 +59,50 @@ snapshot.forEach((doc)=>{
 
 const data = doc.data();
 
-let message = document.createElement("p");
+let message =
+document.createElement("p");
 
 let time = "";
 
-if (data.timestamp) {
-    time = new Date(data.timestamp)
-    .toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+if(data.timestamp){
+time = new Date(data.timestamp)
+.toLocaleTimeString([], {
+hour: '2-digit',
+minute: '2-digit'
+});
 }
 
 message.innerHTML =
 "<b>" + data.username + "</b><br>" +
 data.text;
 
-if (time !== "") {
-    message.innerHTML +=
-    "<br><small>" + time + "</small>";
+if(time !== ""){
+message.innerHTML +=
+"<br><small>" +
+time +
+"</small>";
 }
 
 messages.appendChild(message);
 
 });
 
+});
+
 document
 .getElementById("messageInput")
-.addEventListener("keydown",
-function(event){
+.addEventListener("keydown", function(event){
 
 if(event.key === "Enter"){
 sendMessage();
 }
 
 });
+
 document
 .getElementById("sendBtn")
-.addEventListener("click", function() {
-    sendMessage();
+.addEventListener("click", function(){
+
+sendMessage();
+
 });
