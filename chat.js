@@ -39,7 +39,8 @@ await addDoc(
 collection(db,"messages"),
 {
 username: username,
-text: text
+text: text,
+timestamp: Date.now()
 }
 );
 
