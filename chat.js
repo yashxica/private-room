@@ -47,7 +47,7 @@ window.addEventListener("beforeunload", () => {
 });
 
 document.getElementById("roomName").textContent =
-"💜PVT CORNER💜";
+"💜Divy & Paro💜";
 
 async function sendMessage() {
 
