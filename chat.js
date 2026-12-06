@@ -176,6 +176,8 @@ document
 .getElementById("clearBtn")
 .addEventListener("click", function(){
 
-  clearChat();
+    alert("CLEAR CLICKED");
+
+    clearChat();
 
 });
