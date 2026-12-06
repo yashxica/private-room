@@ -27,7 +27,7 @@ document.getElementById("welcome").textContent =
 "Welcome, " + username + " 💜";
 
 document.getElementById("roomName").textContent =
-"💜YASHUU!!💜";
+"💜Divy & Paro💜";
 
 async function sendMessage() {
 
