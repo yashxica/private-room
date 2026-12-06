@@ -5,7 +5,9 @@ import {
   getFirestore,
   collection,
   addDoc,
-  onSnapshot
+  onSnapshot,
+  doc,
+  setDoc
 } from
 "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
@@ -22,6 +24,13 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 let username = localStorage.getItem("username");
+await setDoc(
+doc(db, "users", username),
+{
+  online: true,
+  username: username
+}
+);
 
 document.getElementById("welcome").textContent =
 "Welcome, " + username + " 💜";
@@ -114,5 +123,24 @@ document
 .addEventListener("click", function(){
 
 sendMessage();
+
+});
+onSnapshot(
+collection(db, "users"),
+(snapshot)=>{
+
+let count = 0;
+
+snapshot.forEach((doc)=>{
+  const data = doc.data();
+
+  if(data.online){
+    count++;
+  }
+});
+
+document.getElementById("status")
+.textContent =
+"🟢 " + count + " user(s) online";
 
 });
