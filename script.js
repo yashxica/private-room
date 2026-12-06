@@ -6,7 +6,20 @@ document.getElementById("code").value;
 let username =
 document.getElementById("username").value;
 
-if(code === "BUTTERFLY719"){
+if(code === "23082024"){
+    const allowedUsers = [
+        "paro",
+        "divy"
+    ];
+
+    if(
+        !allowedUsers.includes(
+            username.toLowerCase()
+        )
+    ){
+        alert("Access Denied");
+        return;
+    }
 
     localStorage.setItem(
         "username",
@@ -17,6 +30,7 @@ if(code === "BUTTERFLY719"){
     "chat.html";
 
 }
+   
 else{
 
     alert("Wrong Invite Code");
