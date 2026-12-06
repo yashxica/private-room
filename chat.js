@@ -46,9 +46,6 @@ window.addEventListener("beforeunload", () => {
 
 });
 
-document.getElementById("welcome").textContent =
-"Welcome, " + username + " 💜";
-
 document.getElementById("roomName").textContent =
 "💜Divy & Paro💜";
 
