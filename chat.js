@@ -7,7 +7,9 @@ import {
   addDoc,
   onSnapshot,
   doc,
-  setDoc
+  setDoc,
+  getDocs,
+  deleteDoc
 } from
 "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
@@ -153,5 +155,27 @@ snapshot.forEach((doc)=>{
 document.getElementById("status")
 .textContent =
 "🟢 " + count + " online";
+
+});
+async function clearChat(){
+
+  const snapshot =
+  await getDocs(
+    collection(db,"messages")
+  );
+
+  snapshot.forEach(async (item)=>{
+
+    await deleteDoc(item.ref);
+
+  });
+
+}
+
+document
+.getElementById("clearBtn")
+.addEventListener("click", function(){
+
+  clearChat();
 
 });
