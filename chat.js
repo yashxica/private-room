@@ -31,6 +31,17 @@ doc(db, "users", username),
   username: username
 }
 );
+window.addEventListener("beforeunload", () => {
+
+  setDoc(
+    doc(db, "users", username),
+    {
+      online: false,
+      username: username
+    }
+  );
+
+});
 
 document.getElementById("welcome").textContent =
 "Welcome, " + username + " 💜";
