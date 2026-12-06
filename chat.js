@@ -141,6 +141,6 @@ snapshot.forEach((doc)=>{
 
 document.getElementById("status")
 .textContent =
-"🟢 " + count + " user(s) online";
+"🟢 " + count + " online";
 
 });
