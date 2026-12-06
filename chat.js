@@ -73,7 +73,21 @@ async function sendMessage() {
 }
 
 window.sendMessage = sendMessage;
+document
+.getElementById("messageInput")
+.addEventListener("input", async function(){
 
+  await setDoc(
+    doc(db,"users",username),
+    {
+      online:true,
+      username:username,
+      typing:true
+    },
+    { merge:true }
+  );
+
+});
 onSnapshot(
   collection(db, "messages"),
   (snapshot) => {
