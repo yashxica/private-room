@@ -6,7 +6,7 @@ document.getElementById("code").value;
 let username =
 document.getElementById("username").value;
 
-if(code === "99999"){
+if(code === "23082024"){
     const allowedUsers = [
         "paro",
         "divy"
