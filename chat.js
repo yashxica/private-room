@@ -86,7 +86,13 @@ document
     },
     { merge:true }
   );
-
+await setDoc(
+  doc(db,"users",username),
+  {
+    typing:false
+  },
+  { merge:true }
+);
 });
 onSnapshot(
   collection(db, "messages"),
@@ -158,13 +164,29 @@ collection(db, "users"),
 (snapshot)=>{
 
 let count = 0;
+  let typingUser="";
 
 snapshot.forEach((doc)=>{
   const data = doc.data();
 
   if(data.online){
+    if(
+  data.typing &&
+  data.username !== username
+){
+  typingUser = data.username;
+}
     count++;
   }
+  if(typingUser !== ""){
+  document.getElementById("typing")
+  .textContent =
+  "✍️ " + typingUser + " is typing...";
+}
+else{
+  document.getElementById("typing")
+  .textContent = "";
+}
 });
 
 document.getElementById("status")
