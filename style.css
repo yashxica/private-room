@@ -73,3 +73,14 @@ button{
     margin-top:-10px;
     margin-bottom:15px;
 }
+#clearBtn{
+    background:#ff4d4d;
+    color:white;
+    margin-top:10px;
+}
+.container{
+    box-shadow:0 0 20px rgba(124,92,255,0.3);
+}
+input{
+    border:1px solid #7C5CFF;
+}
