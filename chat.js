@@ -245,10 +245,9 @@ window.deleteMessage = async function(id){
 
 }
 window.replyToMessage = function(text){
-alert(text);
   
   replyText = text;
-
+alert("Saved:  " + replyText);
   document.getElementById("replyPreview")
   .textContent =
   "↩️ Replying to: " + text;
