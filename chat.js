@@ -27,6 +27,9 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 let username = localStorage.getItem("username");
+
+let replyText = "";
+
  setDoc(
 doc(db, "users", username),
 {
