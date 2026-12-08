@@ -163,7 +163,6 @@ if(replyBtn){
 
   replyBtn.addEventListener("click", function(){
 
-    alert("Saved");
 
     replyText = data.text;
 
