@@ -234,9 +234,6 @@ async function clearChat(){
 document
 .getElementById("clearBtn")
 .addEventListener("click", function(){
-
-    alert("CLEAR CLICKED");
-
     clearChat();
 
 });
