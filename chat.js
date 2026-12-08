@@ -141,8 +141,6 @@ username.trim().toLowerCase()
         });
       }
 let replyHtml = "";
-      document.getElementById("replyPreview")
-.textContent = "";
 
 if(data.reply){
     replyHtml =
