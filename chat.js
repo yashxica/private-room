@@ -114,7 +114,15 @@ username.trim().toLowerCase()
 else{
     message.classList.add("other");
 }
+let deleteBtn = "";
 
+if(
+data.username.trim().toLowerCase() ===
+username.trim().toLowerCase()
+){
+    deleteBtn =
+    `<button onclick="deleteMessage('${doc.id}')">🗑️</button>`;
+}
       let time = "";
 
       if(data.timestamp){
@@ -127,9 +135,10 @@ else{
       }
 
       message.innerHTML =
-      "<b>" + data.username + "</b>:-<br>" +
-      data.text +
-      "<br><small>" + time + "</small>";
+"<b>" + data.username + "</b><br>" +
+data.text +
+"<br><small>" + time + "</small>" +
+deleteBtn;
 
       messages.appendChild(message);
       
@@ -215,3 +224,10 @@ document
     clearChat();
 
 });
+window.deleteMessage = async function(id){
+
+  await deleteDoc(
+    doc(db,"messages",id)
+  );
+
+}
