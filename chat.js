@@ -64,7 +64,7 @@ async function sendMessage() {
     {
       username: username,
       text: text,
-      timestamp: Date.now()
+      timestamp: Date.now(),
       reply: replyText
     }
   );
@@ -141,6 +141,8 @@ username.trim().toLowerCase()
         });
       }
 let replyHtml = "";
+      document.getElementById("replyPreview")
+.textContent = "";
 
 if(data.reply){
     replyHtml =
