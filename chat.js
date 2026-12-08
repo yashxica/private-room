@@ -237,7 +237,6 @@ window.deleteMessage = async function(id){
 }
 window.replyToMessage = function(text){
 
-  alert("Reply Clicked:  " + text);
   replyText = text;
 
   document.getElementById("replyPreview")
