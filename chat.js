@@ -141,8 +141,8 @@ username.trim().toLowerCase()
 "<b>" + data.username + "</b><br>" +
 data.text +
 "<br><small>" + time + "</small>" +
-deleteBtn;
-` <button onclick="replyToMessage('${data.text}')">↩️</button>`;
+deleteBtn +
+' <button class="replyBtn">↩️</button>';
       messages.appendChild(message);
       
       messages.scrollTop = messages.scrollHeight;
