@@ -142,7 +142,7 @@ username.trim().toLowerCase()
 data.text +
 "<br><small>" + time + "</small>" +
 deleteBtn;
-
+` <button onclick="replyToMessage('${data.text}')">↩️</button>`;
       messages.appendChild(message);
       
       messages.scrollTop = messages.scrollHeight;
@@ -232,5 +232,14 @@ window.deleteMessage = async function(id){
   await deleteDoc(
     doc(db,"messages",id)
   );
+
+}
+window.replyToMessage = function(text){
+
+  replyText = text;
+
+  document.getElementById("replyPreview")
+  .textContent =
+  "↩️ Replying to: " + text;
 
 }
