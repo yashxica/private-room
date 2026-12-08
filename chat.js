@@ -65,11 +65,15 @@ async function sendMessage() {
       username: username,
       text: text,
       timestamp: Date.now()
+      reply: replyText
     }
   );
 
   document.getElementById("messageInput").value = "";
+replyText = "";
 
+document.getElementById("replyPreview")
+.textContent = "";
 }
 
 window.sendMessage = sendMessage;
@@ -136,13 +140,21 @@ username.trim().toLowerCase()
           minute: "2-digit"
         });
       }
+let replyHtml = "";
 
+if(data.reply){
+    replyHtml =
+    "<div style='font-size:12px;opacity:0.8;border-left:3px solid white;padding-left:5px;margin-bottom:5px;'>" +
+    "↩️ " + data.reply +
+    "</div>";
+}
       message.innerHTML =
+replyHtml +
 "<b>" + data.username + "</b><br>" +
 data.text +
 "<br><small>" + time + "</small>" +
 deleteBtn +
-' <button onclick="replyToMessage(\'' + data.text + '\')" class="replyBtn">↩️</button>';
+' <button class="replyBtn">↩️</button>';
 
       messages.appendChild(message);
       
