@@ -157,7 +157,23 @@ deleteBtn +
 ' <button class="replyBtn">↩️</button>';
 
       messages.appendChild(message);
-      
+      const replyBtn = message.querySelector(".replyBtn");
+
+if(replyBtn){
+
+  replyBtn.addEventListener("click", function(){
+
+    alert("Saved");
+
+    replyText = data.text;
+
+    document.getElementById("replyPreview")
+    .textContent =
+    "↩️ Replying to: " + data.text;
+
+  });
+
+}
       messages.scrollTop = messages.scrollHeight;
 
     });
